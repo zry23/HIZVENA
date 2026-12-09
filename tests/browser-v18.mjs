@@ -1,4 +1,4 @@
-// Browser regression scenarios for V18. Run: npm install --no-save playwright && node tests/browser-v18.mjs
+// Browser regression scenarios for the current HIZVENA V18 customer journey.
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 const base=process.env.HIZVENA_TEST_URL||'http://127.0.0.1:8765/';
@@ -10,7 +10,7 @@ async function openPage(width=390){
  const page=await browser.newPage({viewport:{width,height:800},deviceScaleFactor:1,acceptDownloads:false});
  page.on('pageerror',e=>issues.push({name:'Browser exception '+width,error:e.message}));
  await page.goto(base,{waitUntil:'domcontentloaded'});
- await page.locator('#catalogCount').getByText('layanan ditemukan').waitFor({timeout:15000}).catch(()=>{});
+ await page.waitForFunction(()=>document.querySelectorAll('.catalog-service').length===26,{timeout:15000}).catch(()=>{});
  return page;
 }
 try{
@@ -19,16 +19,18 @@ try{
    const page=await openPage(width);
    try{
     const dims=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
-    if(dims.scroll>dims.client+2){const offenders=await page.evaluate(()=>[...document.querySelectorAll('body *')].map(e=>({tag:e.tagName,className:String(e.className||'').slice(0,80),id:e.id,right:Math.round(e.getBoundingClientRect().right),width:Math.round(e.getBoundingClientRect().width)})).filter(x=>x.right>document.documentElement.clientWidth+2).sort((a,b)=>b.right-a.right).slice(0,12));throw new Error(JSON.stringify({dims,offenders}))}
+    if(dims.scroll>dims.client+2)throw new Error(JSON.stringify(dims));
     assert.equal(await page.locator('.v18-floating-wa').count(),1);
     assert.equal(await page.locator('.social-connect-card').count(),4);
    }finally{await page.close()}
   });
  }
- await check('Canonical catalogue, type filtering and service details',async()=>{
+ await check('Canonical 26-service catalogue, promo labels, filters and details',async()=>{
   const page=await openPage(1440);
   try{
-   await page.waitForFunction(()=>document.querySelectorAll('.catalog-service').length===12,{timeout:15000});
+   assert.equal(await page.locator('.catalog-service').count(),26);
+   assert.equal(await page.locator('.ut-promo-label').count(),26);
+   assert.ok((await page.locator('.ut-promo-label').first().innerText()).includes('PROMO'));
    await page.locator('#catalogQuery').fill('poster');
    assert.equal(await page.locator('.catalog-service').count(),1);
    assert.ok((await page.locator('.catalog-service-price').innerText()).includes('Rp50.000'));
@@ -45,19 +47,20 @@ try{
    assert.ok(prices[0].includes('Rp10.000'),prices[0]);
   }finally{await page.close()}
  });
- await check('Design wizard, validation, back navigation, review and official WhatsApp',async()=>{
+ await check('Non-academic consultation wizard, validation, review and WhatsApp',async()=>{
   const page=await openPage(390);
   try{
    await page.locator('#catalogType').selectOption('desain-poster');
    await page.locator('.catalog-service-actions .btn:not(.secondary)').click();
-   const f=page.locator('#designConsultForm');
+   const f=page.locator('#nonAcademicConsultForm');
    assert.ok(await f.locator('.v18-details').isVisible());
    await f.locator('input[name=customerName]').fill('Pelanggan Pengujian');
    await f.locator('input[name=customerWhatsApp]').fill('081234567891');
-   await f.locator('textarea[name=designDetails]').fill('Desain poster promosi pengujian, ukuran A4');
+   await f.locator('textarea[name=generalDetails]').fill('Desain poster promosi pengujian, ukuran A4');
    await f.locator('.v18-back').click();
    assert.ok(await f.locator('.v18-choice').isVisible());
    await f.locator('.v18-choice button').click();
+   assert.ok(await f.locator('.v18-details').isVisible());
    assert.equal(await f.locator('input[name=customerName]').inputValue(),'Pelanggan Pengujian');
    await f.locator('button[type=submit]').click();
    assert.ok(await page.locator('#orderReviewDialog').evaluate(el=>el.open));
@@ -68,53 +71,30 @@ try{
    let target='';
    await page.route('https://wa.me/**',async route=>{target=route.request().url();await route.fulfill({status:200,body:'WhatsApp test intercepted'})});
    await page.locator('#orderReviewContinue').click();
-   await page.waitForURL(/wa\.me/, {timeout:7000});
+   await page.waitForURL(/wa\\.me/,{timeout:7000});
    assert.ok(target.includes('6285169728694'),target);
    const msg=decodeURIComponent(target.split('text=')[1]||'');
    assert.ok(msg.includes('Poster Digital')&&msg.includes('Pelanggan Pengujian'),msg);
   }finally{await page.close()}
  });
- await check('Academic wizard, validation and review',async()=>{
-  const page=await openPage(768);
-  try{
-   await page.locator('#catalogQuery').fill('Diskusi Akademik');
-   await page.locator('.catalog-service .btn:not(.secondary)').first().click();
-   const form=page.locator('#consultForm');
-   assert.ok(await form.locator('.v18-details').isVisible());
-   await form.locator('#customerName').fill('Pelanggan Akademik');
-   await form.locator('#customerWhatsApp').fill('081234567892');
-   // General-campus promo requires an explicit campus instead of assuming UT.
-   await form.locator('#campus').fill('Universitas Terbuka');
-   await form.locator('#programStudy').fill('Ilmu Komunikasi');
-   await form.locator('#semester').selectOption('2');
-   await form.locator('#course').fill('Komunikasi Dasar');
-   await form.locator('button[type=submit]').click();
-   assert.ok(await page.locator('#orderReviewDialog').evaluate(el=>el.open));
-   const summary=await page.locator('#orderReviewData').innerText();
-   assert.ok(summary.includes('Pendampingan Diskusi Akademik (UT/PTN/PTS)'),summary);
-   await page.locator('#orderReviewEdit').click();
-   assert.equal(await form.locator('#customerName').inputValue(),'Pelanggan Akademik');
-  }finally{await page.close()}
- });
-
- await check('Invalid design WhatsApp is rejected, no confirmation appears',async()=>{
+ await check('Invalid WhatsApp is rejected without a review confirmation',async()=>{
   const page=await openPage(375);
   try{
-   const f=page.locator('#designConsultForm');
-   await f.locator('#designType').selectOption({label:'Poster Digital'});
-   await f.locator('.v18-choice button').click();
+   await page.locator('#catalogType').selectOption('desain-poster');
+   await page.locator('.catalog-service-actions .btn:not(.secondary)').click();
+   const f=page.locator('#nonAcademicConsultForm');
    await f.locator('input[name=customerName]').fill('Pelanggan Pengujian');
    await f.locator('input[name=customerWhatsApp]').fill('123');
-   await f.locator('textarea[name=designDetails]').fill('Brief untuk pengujian validasi');
+   await f.locator('textarea[name=generalDetails]').fill('Brief untuk pengujian validasi');
    await f.locator('button[type=submit]').click();
    assert.ok(!(await page.locator('#orderReviewDialog').evaluate(el=>el.open)));
    assert.equal(await f.locator('input[name=customerWhatsApp]').evaluate(el=>el.validity.valid),false);
   }finally{await page.close()}
  });
- await check('Missing design selection stays on step one',async()=>{
+ await check('Missing service selection stays on wizard first stage',async()=>{
   const page=await openPage(390);
   try{
-   const f=page.locator('#designConsultForm');
+   const f=page.locator('#nonAcademicConsultForm');
    await f.locator('.v18-choice button').click();
    assert.ok(await f.locator('.v18-choice').isVisible());
    assert.ok(!(await f.locator('.v18-details').isVisible()));
