@@ -149,9 +149,9 @@ assert.ok(academicScript.includes("price:selected?.price||'Harga dikonfirmasi ad
 assert.ok(catalogScript.includes('const selected=services.find(x=>x.id===serviceId)'),'Non-academic service mapping missing');
 assert.ok(academicScript.includes("const selected=window.HizvenaJourney.lookup(service.value,'academic')"),'Academic selection mapping missing');
 assert.ok(academicScript.includes('if(!form.reportValidity())return;'),'Academic validation gate missing');
-assert.ok(catalogScript.includes('if(!dForm.reportValidity())return;'),'Design validation gate missing');
+assert.ok(catalogScript.includes('if(!generalForm.reportValidity())return;'),'Non-academic validation gate missing');
 assert.ok(academicScript.includes('Nomor WhatsApp Indonesia tidak valid.'),'Academic WA validation missing');
-assert.ok(catalogScript.includes('Masukkan nomor WhatsApp Indonesia yang valid.'),'Design WA validation missing');
+assert.ok(catalogScript.includes('Masukkan nomor WhatsApp Indonesia yang valid.'),'Non-academic WA validation missing');
 assert.ok(journeyJS.includes("window.location.href=url"),'Review must open WhatsApp only after button click');
 assert.ok(journeyJS.includes("'https://wa.me/6285169728694?text='"),'Wrong official admin WhatsApp');
 assert.ok(journeyJS.includes("encodeURIComponent(lines.join('\\n'))"),'WhatsApp message must be URL-encoded');
