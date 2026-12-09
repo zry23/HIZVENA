@@ -16,7 +16,7 @@ assert.ok(read('assets/customer-journey-v15.js').includes("'Diskusi Tuton UT':'u
 assert.ok(html.includes('id="ut-library"')&&html.includes('id="bantuan"'));
 for(const asset of ['assets/ut-library-v18-3.js','assets/ut-library-v18-3.css']){assert.ok(existsSync(file(asset)));assert.ok(html.includes('./'+asset))}
 execFileSync(process.execPath,['--check',file('assets/ut-library-v18-3.js').pathname]);
-const ids=new Set(catalog.services.map(x=>x.id));assert.equal(ids.size,12);
+const ids=new Set(catalog.services.map(x=>x.id));assert.equal(ids.size,26);
 for(const [id,original,promo] of [['ut-bank','Rp54.000','Rp29.000'],['ut-diskusi','Rp39.000','Rp19.000']]){
  const s=catalog.services.find(s=>s.id===id);assert.ok(s);assert.ok(s.originalPrice.includes(original));assert.ok(s.price.includes(promo));assert.equal(s.category,'akademik-umum');
 }
