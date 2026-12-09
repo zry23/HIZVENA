@@ -43,6 +43,6 @@ function setup(formId,kind,selectorId){
  flows[kind]={openDetails,showChoice};
 }
 setup('consultForm','academic','service');
-setup('designConsultForm','design','designType');
+setup('nonAcademicConsultForm','general','nonAcademicService');
 window.HizvenaWizard={openDetails:kind=>flows[kind]?.openDetails(),showChoice:kind=>flows[kind]?.showChoice()};
 })();
