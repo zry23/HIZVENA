@@ -93,7 +93,11 @@ assert.ok(source('assets/directory-v8.js').includes('window.HizvenaJourney.revie
 assert.ok(!source('assets/directory-v8.js').includes('window.confirm('), 'Remove legacy browser popup');
 assert.ok(source('assets/catalog-v11.js').includes('window.HizvenaJourney.review('), 'Design review not integrated');
 
-assert.ok(source('assets/catalog-v11.js').includes("activeGroup==='akademik'&&x.category!=='desain'"), 'Academic category must include UT and other academic services');
+const catalogueJS=source('assets/catalog-v11.js');
+assert.ok(catalogueJS.includes("groups[x.category]===activeGroup"), 'Grouped service filters must map each catalogue category to its service group');
+for (const group of ['akademik','desain','karier','administrasi','produktivitas','paspor','publikasi-ilmiah']) {
+ assert.ok(catalogueJS.includes("'"+group+"'"), 'Missing HIZVENA service group: '+group);
+}
 
 assert.ok(html.includes('data-catalog-filter="akademik"'),'Academic category link missing');
 assert.ok(html.includes('data-catalog-filter="desain"'),'Design category link missing');
