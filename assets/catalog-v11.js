@@ -37,7 +37,7 @@ function openDetail(svc){
  $('catalogDialogScope').textContent=svc.scope;
  $('catalogDialogDuration').textContent=svc.duration;
  $('catalogDialogRevision').textContent=svc.revision;
- $('catalogDialogContact').onclick=()=>{if(dialog.open)dialog.close();window.HizvenaJourney.select(svc)};
+ $('catalogDialogContact').onclick=()=>{if(dialog.open)dialog.close();window.HizvenaJourney.select(svc)};const ask=$('catalogDialogAsk');if(ask)ask.href=wa(svc.name,'Pertanyaan tentang layanan');
  if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
 }
 $('catalogClose').addEventListener('click',()=>dialog.close?dialog.close():dialog.removeAttribute('open'));
