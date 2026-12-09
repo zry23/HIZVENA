@@ -44,7 +44,8 @@ $('orderReviewContinue').addEventListener('click',()=>{
  const lines=['Halo Kak Fazry, saya ingin konsultasi layanan HIZVENA.',''];
  for(const key of fields)if(draft[key])lines.push(labels[key]+': '+trim(draft[key]));
  lines.push('','Mohon konfirmasi cakupan layanan, harga akhir, estimasi pengerjaan, dan ketentuan pemesanan.');
- window.location.href='https://wa.me/6285169728694?text='+encodeURIComponent(lines.join('\n'));
+ const url='https://wa.me/6285169728694?text='+encodeURIComponent(lines.join('\n'));
+ window.location.href=url;
 });
 dialog.addEventListener('click',event=>{if(event.target===dialog)close()});
 window.HizvenaJourney={setServices,select,lookup,review};
