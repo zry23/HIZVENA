@@ -124,7 +124,7 @@ assert.ok(source('assets/customer-ux-v13.css').includes('@media(max-width:950px)
 assert.ok(html.includes('id="portofolio"'),'V17 portfolio missing');
 assert.ok(html.includes('id="catalogSort"'),'V17 sorting missing');
 assert.ok(source('assets/catalog-v11.js').includes("sort?.addEventListener"),'Sort not wired');
-assert.ok(html.includes('Tiga Langkah Konsultasi'),'V17 process missing');
+assert.ok(html.includes('Delapan Tahap Pemesanan'),'V17 process missing');
 assert.ok(html.includes('Portofolio Desain &amp; Identitas Kreatif')&&html.includes('id="portfolioEmpty"'),'V18.5 curated portfolio empty state missing');
 assert.ok(html.includes('id="sosial-media"'),'Existing social hub missing');
 
