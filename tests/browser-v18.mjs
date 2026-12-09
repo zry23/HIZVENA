@@ -79,6 +79,30 @@ try{
    assert.ok(msg.includes('Poster Digital')&&msg.includes('Pelanggan Pengujian'),msg);
   }finally{await page.close()}
  });
+ await check('Academic service selection, campus tabs, summary and WhatsApp details',async()=>{
+  const page=await openPage(768);
+  try{
+   await page.locator('#catalogType').selectOption('ut-diskusi');
+   await page.locator('.catalog-service-actions .btn:not(.secondary)').click();
+   const f=page.locator('#consultForm');
+   assert.ok(await f.locator('.v18-details').isVisible());
+   await f.locator('#customerName').fill('Pelanggan Akademik');
+   await f.locator('#customerWhatsApp').fill('081234567892');
+   await f.locator('#campus').fill('Universitas Terbuka');
+   await f.locator('#programStudy').fill('Ilmu Komunikasi');
+   await f.locator('#semester').selectOption('2');
+   assert.equal(await f.locator('#service').inputValue(),'Pendampingan Diskusi Akademik (UT/PTN/PTS)');
+   await f.locator('#course').fill('Komunikasi Dasar');
+   await f.locator('button[type=submit]').click();
+   assert.ok(await page.locator('#orderReviewDialog').evaluate(el=>el.open));
+   const summary=await page.locator('#orderReviewData').innerText();
+   assert.ok(summary.includes('Pendampingan Diskusi Akademik (UT/PTN/PTS)'),summary);
+   assert.ok(summary.includes('Rp19.000'),summary);
+   assert.ok(summary.includes('Pelanggan Akademik'),summary);
+   await page.locator('#orderReviewEdit').click();
+   assert.equal(await f.locator('#customerName').inputValue(),'Pelanggan Akademik');
+  }finally{await page.close()}
+ });
  await check('Invalid WhatsApp is rejected without a review confirmation',async()=>{
   const page=await openPage(375);
   try{
