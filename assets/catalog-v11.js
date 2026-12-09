@@ -66,6 +66,8 @@ fetch('./data/catalog-v11.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status)
  services=data.services.filter(x=>x&&x.id&&x.name&&categories[x.category]&&x.price&&x.description&&x.scope&&x.duration&&x.revision);
  window.HizvenaJourney.setServices(services);
  if(!services.length)throw Error('Empty catalog');
+ const academicType=document.getElementById('service');
+ if(academicType){for(const svc of services.filter(x=>['akademik-ut','akademik-umum'].includes(x.category))){const o=document.createElement('option');o.value=svc.name;o.textContent=svc.name+' — '+svc.price;academicType.appendChild(o)}}
  if(category){const seen=new Set();for(const svc of services){const group=groups[svc.category];if(!seen.has(group)){seen.add(group);const option=document.createElement('option');option.value=group;option.textContent=groupLabels[group]||group;category.appendChild(option)}}}
  if(type){for(const svc of services){const option=document.createElement('option');option.value=svc.id;option.textContent=svc.name;type.appendChild(option)}}
  if(loadError)loadError.hidden=true;
