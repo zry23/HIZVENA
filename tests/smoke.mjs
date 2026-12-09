@@ -85,6 +85,8 @@ assert.ok(html.includes('assets/testimonials-v12.css'),'Gallery stylesheet missi
 assert.ok(html.includes('id="orderReviewDialog"'), 'Missing consultation summary dialog');
 assert.ok(html.includes('id="cara-pemesanan"'), 'Missing order process anchor');
 assert.ok(!html.includes('type="date"'), 'Consultation forms must not request dates');
+assert.ok(html.includes('id="nonAcademicService"') && html.includes('id="consultForm"'), 'Academic and non-academic services must use separate forms');
+assert.ok(!source('assets/customer-journey-v15.js').includes('deadline'), 'Customer journey must not include deadline data');
 assert.ok(html.includes('name="organization"')&&html.includes('name="generalDetails"'), 'Missing separate non-academic data fields');
 const journeyJS=source('assets/customer-journey-v15.js');
 assert.ok(journeyJS.includes('window.HizvenaJourney={setServices,select,lookup,review}'), 'Customer flow API missing');
