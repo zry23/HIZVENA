@@ -169,6 +169,12 @@ assert.ok(html.includes('Terhubung dengan HIZVENA'),'Social header missing');
 assert.ok(source('assets/catalog-v11.js').includes("t==='semua'||x.id===t"),'Canonical type filter inactive');
 assert.ok(source('assets/wizard-v18.js').includes("setup('consultForm','academic','service')"),'Academic wizard missing');
 assert.ok(source('assets/wizard-v18.js').includes("setup('nonAcademicConsultForm','general','nonAcademicService')"),'Non-academic wizard missing');
+assert.ok(source('assets/catalog-v11.js').includes("academicType=document.getElementById('service')"),'Academic services must come from canonical catalogue');
+assert.ok(source('assets/directory-v8.js').includes("tab.setAttribute('aria-selected'"),'Campus mode tabs must synchronize selected state');
+assert.ok(source('assets/directory-v8.js').includes("service.value='Paket Pendampingan Semester UT'"),'UT semester promo must map to canonical service name');
+assert.ok(!html.includes('Hemat Rp25.000')&&!html.includes('Hemat Rp20.000'),'Unsupported promotional savings claims must be removed');
+assert.ok(!html.includes('const services={UT:'),'Legacy inline service list must not override canonical choices');
+
 assert.ok(source('assets/wizard-v18.js').includes("type='button'"),'Wizard buttons must not submit');
 assert.ok(source('assets/customer-journey-v15.js').includes('window.HizvenaWizard?.openDetails'),'Catalogue selection must open details');
 assert.ok(!source('assets/wizard-v18.js').includes('localStorage'),'Wizard must not persist personal information');
