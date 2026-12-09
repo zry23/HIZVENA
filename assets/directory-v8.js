@@ -99,8 +99,8 @@ function changeMode(){
  code.placeholder=m==='UT'?'Cari kode mata kuliah UT':'Kode mata kuliah (bila diketahui)';
  refreshStatus();syncSummary();
 }
-document.querySelectorAll('[data-mode]').forEach(el=>el.addEventListener('click',()=>queueMicrotask(changeMode)));
-const specialUT=()=>{const semesterPackage=selectedMode()==='UT'&&utMode()==='semester';course.required=false;if(semesterPackage){course.value='Paket Semester UT';code.value='';service.value='Paket Semester UT';}else if(course.value==='Paket Semester UT'){course.value='';}};
+document.querySelectorAll('[data-mode]').forEach(el=>el.addEventListener('click',()=>{const mode=el.dataset.mode;document.querySelectorAll('[data-mode][role=tab]').forEach(tab=>tab.setAttribute('aria-selected',String(tab.dataset.mode===mode)));queueMicrotask(changeMode)}));
+const specialUT=()=>{const semesterPackage=selectedMode()==='UT'&&utMode()==='semester';course.required=false;if(semesterPackage){course.value='Paket Semester UT';code.value='';service.value='Paket Pendampingan Semester UT';}else if(course.value==='Paket Semester UT'){course.value='';}};
 document.querySelectorAll('.ut-option').forEach(el=>el.addEventListener('click',()=>{queueMicrotask(()=>{specialUT();syncSummary()})}));
 function syncSummary(){
  const el=$('summaryText');if(!el)return;
