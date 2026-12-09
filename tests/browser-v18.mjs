@@ -29,7 +29,7 @@ try{
   const page=await openPage(1440);
   try{
    assert.equal(await page.locator('.catalog-service').count(),26);
-   assert.equal(await page.locator('.ut-promo-label').count(),26);
+   assert.equal(await page.locator('.catalog-service .ut-promo-label').count(),26);
    assert.ok((await page.locator('.ut-promo-label').first().innerText()).includes('PROMO'));
    await page.locator('#catalogQuery').fill('poster');
    assert.equal(await page.locator('.catalog-service').count(),1);
@@ -70,8 +70,10 @@ try{
    assert.ok(review.includes('Pelanggan Pengujian'));
    let target='';
    await page.route('https://wa.me/**',async route=>{target=route.request().url();await route.fulfill({status:200,body:'WhatsApp test intercepted'})});
+   const waRequest=page.waitForRequest(req=>req.url().startsWith('https://wa.me/'),{timeout:7000});
    await page.locator('#orderReviewContinue').click();
-   await page.waitForURL(/wa\\.me/,{timeout:7000});
+   await waRequest;
+
    assert.ok(target.includes('6285169728694'),target);
    const msg=decodeURIComponent(target.split('text=')[1]||'');
    assert.ok(msg.includes('Poster Digital')&&msg.includes('Pelanggan Pengujian'),msg);
