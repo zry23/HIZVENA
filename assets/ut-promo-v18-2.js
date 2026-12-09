@@ -7,7 +7,7 @@ fetch('./data/catalog-v11.json').then(r=>{if(!r.ok)throw Error('catalog unavaila
   const svc=data.services?.find(s=>s.id===id);if(!svc)throw Error('Missing '+id);
   const card=root.querySelector('[data-promo-id="'+id+'"]');if(!card)continue;
   card.querySelector('[data-promo-price]').textContent=svc.price;
-  card.querySelector('[data-promo-original]').textContent=svc.originalPrice||'';
+  card.querySelector('.ut-promo-label').textContent=svc.promoLabel||'PROMO HARGA HEMAT';
   card.querySelector('[data-promo-name]').textContent=svc.name;
   const button=card.querySelector('[data-promo-action]');
   button.addEventListener('click',()=>{if(window.HizvenaJourney?.select){window.HizvenaJourney.select(svc);return}
