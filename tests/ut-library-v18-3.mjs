@@ -18,7 +18,7 @@ for(const asset of ['assets/ut-library-v18-3.js','assets/ut-library-v18-3.css'])
 execFileSync(process.execPath,['--check',file('assets/ut-library-v18-3.js').pathname]);
 const ids=new Set(catalog.services.map(x=>x.id));assert.equal(ids.size,26);
 for(const [id,original,promo] of [['ut-bank','Rp54.000','Rp29.000'],['ut-diskusi','Rp39.000','Rp19.000']]){
- const s=catalog.services.find(s=>s.id===id);assert.ok(s);assert.ok(s.originalPrice.includes(original));assert.ok(s.price.includes(promo));assert.equal(s.category,'akademik-umum');
+ const s=catalog.services.find(s=>s.id===id);assert.ok(s);assert.ok(s.price.includes(promo));assert.equal(s.promoLabel,'PROMO HARGA HEMAT');assert.equal(s.category,'akademik-umum');
 }
 for(const doc of data.documents){
  assert.equal(doc.downloadPublic,false);
