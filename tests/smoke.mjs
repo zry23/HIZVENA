@@ -138,7 +138,7 @@ const canonicalCatalog=JSON.parse(source('data/catalog-v11.json'));
 const ids=canonicalCatalog.services.map(x=>x.id);
 assert.equal(ids.length,26,'Unexpected number of official catalogue services');
 assert.equal(new Set(ids).size,ids.length,'Duplicate official service IDs');
-assert.ok(canonicalCatalog.services.every(x=>(x.price.startsWith('Rp')&&/[0-9]/.test(x.price)&&!x.price.includes('Rp0'))||x.price==='Harga dikonfirmasi admin'),'Malformed catalogue price');
+assert.ok(canonicalCatalog.services.every(x=>((x.price.startsWith('Rp')||x.price.startsWith('Mulai Rp'))&&/[0-9]/.test(x.price)&&!x.price.includes('Rp0'))||x.price==='Harga dikonfirmasi admin'),'Malformed catalogue price');
 assert.ok(canonicalCatalog.services.every(x=>['akademik-ut','akademik-umum','desain','karier','administrasi','produktivitas','paspor','publikasi-ilmiah'].includes(x.category)),'Unrecognized service category');
 assert.ok(canonicalCatalog.services.every(x=>x.name.length>3&&x.scope&&x.duration&&x.revision),'Missing essential service terms');
 const catalogScript=source('assets/catalog-v11.js');
