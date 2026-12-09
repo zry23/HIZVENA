@@ -11,7 +11,7 @@ let services=[],activeGroup='semua';
 function element(tag,className,text){const e=document.createElement(tag);if(className)e.className=className;if(text!==undefined)e.textContent=String(text);return e}
 function render(){
 const q=norm(search.value).trim(),c=category.value,t=type?.value||'semua';
-let matching=services.filter(x=>(activeGroup==='semua'||(activeGroup!=='semua'&&groups[x.category]===activeGroup))&&(c==='semua'||x.category===c)&&(t==='semua'||x.id===t)&&(!q||norm(x.name+' '+x.description+' '+x.scope).includes(q)));
+let matching=services.filter(x=>(activeGroup==='semua'||(activeGroup!=='semua'&&groups[x.category]===activeGroup))&&(c==='semua'||groups[x.category]===c)&&(t==='semua'||x.id===t)&&(!q||norm(x.name+' '+x.description+' '+x.scope).includes(q)));
 const firstPrice=x=>{const m=String(x.price||'').match(/Rp\s*([\d.]+)/i);return m?Number(m[1].replace(/\./g,'')):Number.POSITIVE_INFINITY};
 if(sort?.value==='harga-asc')matching.sort((a,b)=>firstPrice(a)-firstPrice(b));
 else if(sort?.value==='harga-desc')matching.sort((a,b)=>firstPrice(b)-firstPrice(a));
