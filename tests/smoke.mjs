@@ -57,7 +57,7 @@ console.log('HIZVENA smoke checks passed:', {campusCount,programCount,utCount});
 
 assert.ok(html.includes('Solusi Akademik dan Kreatif yang'), 'Requested headline');
 assert.ok(!html.includes('Testimoni segera hadir'), 'No placeholder testimonials');
-assert.ok(html.includes('id="designConsultForm"'), 'Separate design consultation');
+assert.ok(html.includes('id="nonAcademicConsultForm"'), 'Separate non-academic consultation');
 assert.ok(html.includes('id="catalogDialog"'), 'Accessible catalog details');
 const newCatalog=JSON.parse(source('data/catalog-v11.json'));
 assert.ok(newCatalog.services.length>=12,'Catalog entries missing');
@@ -84,8 +84,8 @@ assert.ok(html.includes('assets/testimonials-v12.css'),'Gallery stylesheet missi
 // V15 customer journey integration assertions.
 assert.ok(html.includes('id="orderReviewDialog"'), 'Missing consultation summary dialog');
 assert.ok(html.includes('id="cara-pemesanan"'), 'Missing order process anchor');
-assert.ok(html.includes('id="academicDeadline"'), 'Missing optional academic deadline');
-assert.ok(html.includes('name="designPlatform"'), 'Missing design platform field');
+assert.ok(!html.includes('type="date"'), 'Consultation forms must not request dates');
+assert.ok(html.includes('name="organization"')&&html.includes('name="generalDetails"'), 'Missing separate non-academic data fields');
 const journeyJS=source('assets/customer-journey-v15.js');
 assert.ok(journeyJS.includes('window.HizvenaJourney={setServices,select,lookup,review}'), 'Customer flow API missing');
 assert.ok(source('assets/catalog-v11.js').includes('window.HizvenaJourney.select(svc)'), 'Catalog does not drive forms');
@@ -134,17 +134,17 @@ assert.ok(html.includes('aria-controls="nav"'),'Mobile menu control relationship
 // Validate every service record and preserve exact source prices: no frontend-generated prices.
 const canonicalCatalog=JSON.parse(source('data/catalog-v11.json'));
 const ids=canonicalCatalog.services.map(x=>x.id);
-assert.equal(ids.length,12,'Unexpected number of official catalogue services');
+assert.equal(ids.length,26,'Unexpected number of official catalogue services');
 assert.equal(new Set(ids).size,ids.length,'Duplicate official service IDs');
-assert.ok(canonicalCatalog.services.every(x=>x.price.startsWith('Rp')&&/[0-9]/.test(x.price)&&!x.price.includes('Rp0')),'Malformed advertised price');
-assert.ok(canonicalCatalog.services.every(x=>['akademik-ut','akademik-umum','desain'].includes(x.category)),'Unrecognized service category');
+assert.ok(canonicalCatalog.services.every(x=>(x.price.startsWith('Rp')&&/[0-9]/.test(x.price)&&!x.price.includes('Rp0'))||x.price==='Harga dikonfirmasi admin'),'Malformed catalogue price');
+assert.ok(canonicalCatalog.services.every(x=>['akademik-ut','akademik-umum','desain','karier','administrasi','produktivitas','paspor','publikasi-ilmiah'].includes(x.category)),'Unrecognized service category');
 assert.ok(canonicalCatalog.services.every(x=>x.name.length>3&&x.scope&&x.duration&&x.revision),'Missing essential service terms');
 const catalogScript=source('assets/catalog-v11.js');
 assert.ok(catalogScript.includes("element('p','catalog-service-price',svc.price)"),'Price must come from canonical service JSON');
-assert.ok(catalogScript.includes("price:selected?.price||'Harga dikonfirmasi admin'"),'Design summary must not invent price');
+assert.ok(catalogScript.includes("form:'general'"),'Non-academic summary missing');
 const academicScript=source('assets/directory-v8.js');
 assert.ok(academicScript.includes("price:selected?.price||'Harga dikonfirmasi admin'"),'Academic summary must not invent price');
-assert.ok(catalogScript.includes("const selected=services.find(x=>x.category==='desain'&&x.name===type)"),'Design selection mapping missing');
+assert.ok(catalogScript.includes('const selected=services.find(x=>x.id===serviceId)'),'Non-academic service mapping missing');
 assert.ok(academicScript.includes("const selected=window.HizvenaJourney.lookup(service.value,'academic')"),'Academic selection mapping missing');
 assert.ok(academicScript.includes('if(!form.reportValidity())return;'),'Academic validation gate missing');
 assert.ok(catalogScript.includes('if(!dForm.reportValidity())return;'),'Design validation gate missing');
@@ -166,7 +166,7 @@ assert.ok(html.includes('class="v18-floating-wa"'),'Floating WhatsApp missing');
 assert.ok(html.includes('Terhubung dengan HIZVENA'),'Social header missing');
 assert.ok(source('assets/catalog-v11.js').includes("t==='semua'||x.id===t"),'Canonical type filter inactive');
 assert.ok(source('assets/wizard-v18.js').includes("setup('consultForm','academic','service')"),'Academic wizard missing');
-assert.ok(source('assets/wizard-v18.js').includes("setup('designConsultForm','design','designType')"),'Design wizard missing');
+assert.ok(source('assets/wizard-v18.js').includes("setup('nonAcademicConsultForm','general','nonAcademicService')"),'Non-academic wizard missing');
 assert.ok(source('assets/wizard-v18.js').includes("type='button'"),'Wizard buttons must not submit');
 assert.ok(source('assets/customer-journey-v15.js').includes('window.HizvenaWizard?.openDetails'),'Catalogue selection must open details');
 assert.ok(!source('assets/wizard-v18.js').includes('localStorage'),'Wizard must not persist personal information');
