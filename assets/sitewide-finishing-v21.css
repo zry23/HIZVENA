@@ -1,0 +1,10 @@
+/* HIZVENA V21 — site-wide interaction and control finishing */
+:root{--hz-focus:#9a7436;--hz-disabled:#e8eeec}
+button,.btn,.tab,.portfolio-filter,.catalog-dialog button,.journey-dialog button,.testimonial-viewer button{font-family:Inter,"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:700;letter-spacing:0;text-shadow:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{line-height:1.4}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--hz-focus)!important;outline-offset:3px!important}
+button:disabled,.btn[aria-disabled="true"],a[aria-disabled="true"]{opacity:.58!important;cursor:not-allowed!important;filter:none!important;transform:none!important;pointer-events:none}
+input:disabled,select:disabled,textarea:disabled{background:var(--hz-disabled)!important;color:#52626a!important;cursor:not-allowed}
+.menu{min-width:44px;min-height:44px;display:none;align-items:center;justify-content:center;font-size:16px!important;font-weight:750!important;color:#172d36!important;background:#fff!important;border:1px solid #cbd8d5!important;border-radius:10px!important}
+@media(max-width:800px){.menu{display:inline-flex}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
