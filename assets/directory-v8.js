@@ -123,7 +123,7 @@ form.addEventListener('submit',event=>{
   price:selected?.price||'Harga dikonfirmasi admin',
   mode:selectedMode(),campus:campus.value.trim(),program:study.value.trim(),
   pathway:pathway.value,semester:semester.value,courseCode:code.value.trim(),
-  course:course.value.trim(),deadline:$('academicDeadline').value,
+  course:course.value.trim(),
   details:details.value.trim()||'-'
  });
 },true);
