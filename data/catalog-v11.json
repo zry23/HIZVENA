@@ -2,7 +2,7 @@
   "version": 1,
   "updated": "2026-12-09",
   "currency": "IDR",
-  "notes": "Katalog HIZVENA dengan 7 bidang layanan utama. Harga layanan baru ditetapkan sebagai harga awal kompetitif berdasarkan pembanding jasa online Indonesia; harga akhir dapat disesuaikan dengan ruang lingkup yang disetujui sebelum pembayaran. Data katalog tidak memuat data pribadi pelanggan.",
+  "notes": "Katalog HIZVENA dengan label promosi harga hemat pada seluruh layanan. Nominal harga katalog tetap berlaku; label promosi merupakan penanda penawaran terjangkau, bukan klaim potongan dari harga normal.",
   "services": [
     {
       "id": "ut-diskusi",
@@ -13,9 +13,7 @@
       "scope": "Penjelasan materi, arahan argumen, dan review pekerjaan mandiri; bukan jasa menggantikan pengerjaan tugas.",
       "duration": "Dikonfirmasi admin",
       "revision": "Disepakati sebelum pemesanan",
-      "originalPrice": "Rp39.000 / mata kuliah",
-      "promoLabel": "PROMO SPESIAL AJARAN BARU",
-      "promoPercent": 51.3
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "ut-tugas",
@@ -25,7 +23,8 @@
       "description": "Pendampingan penyusunan dan pemeriksaan pekerjaan mandiri mahasiswa.",
       "scope": "Penjelasan instruksi, arahan, dan review draf mahasiswa.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "ut-bank",
@@ -36,9 +35,7 @@
       "scope": "Latihan soal dan pembahasan sesuai paket yang dikonfirmasi admin; jumlah soal dapat bervariasi.",
       "duration": "Dikonfirmasi admin",
       "revision": "Disepakati sebelum pemesanan",
-      "originalPrice": "Rp54.000 / mata kuliah",
-      "promoLabel": "PROMO SPESIAL BANK SOAL",
-      "promoPercent": 46.3
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "ut-paket",
@@ -48,7 +45,8 @@
       "description": "Pendampingan belajar selama satu semester UT sesuai kebutuhan.",
       "scope": "Konsultasi sesi Tuton, review tugas mandiri, latihan, dan pemantauan sesuai kesepakatan.",
       "duration": "Mengikuti kalender semester dan kesepakatan",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "umum-review",
@@ -58,7 +56,8 @@
       "description": "Bimbingan dan review akademik berdasarkan kebutuhan dan kompleksitas.",
       "scope": "Review tulisan, presentasi, latihan, atau diskusi materi.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "desain-poster",
@@ -68,7 +67,8 @@
       "description": "Desain poster digital untuk kebutuhan personal atau bisnis.",
       "scope": "Konsep visual dan file akhir sesuai format yang disepakati.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "desain-feed",
@@ -78,7 +78,8 @@
       "description": "Visual media sosial sesuai kebutuhan komunikasi.",
       "scope": "Desain satuan dan file akhir berdasarkan brief.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "desain-cv",
@@ -88,7 +89,8 @@
       "description": "Penataan informasi CV dengan tampilan sederhana dan mudah dibaca.",
       "scope": "Layout CV dan file akhir sesuai brief.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "desain-slide",
@@ -98,7 +100,8 @@
       "description": "Desain slide presentasi akademik atau profesional.",
       "scope": "Layout slide berdasarkan materi yang disediakan pelanggan.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "desain-brosur",
@@ -108,7 +111,8 @@
       "description": "Desain brosur untuk informasi layanan dan promosi.",
       "scope": "Layout dan file siap pakai sesuai brief.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "desain-banner",
@@ -118,7 +122,8 @@
       "description": "Desain materi visual berukuran besar.",
       "scope": "Desain banner dan file akhir sesuai ukuran.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "desain-logo",
@@ -128,7 +133,8 @@
       "description": "Layanan pembuatan logo sederhana berdasarkan brief.",
       "scope": "Pembuatan konsep dan hasil akhir sesuai kesepakatan.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "career-cover-letter",
@@ -138,7 +144,8 @@
       "description": "Penyusunan dan penyuntingan surat lamaran kerja berdasarkan posisi dan pengalaman pemohon.",
       "scope": "Penyesuaian isi, struktur, dan bahasa berdasarkan informasi yang benar dari pelanggan.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "career-portfolio",
@@ -148,7 +155,8 @@
       "description": "Penyusunan portofolio digital untuk menampilkan pengalaman, proyek, dan kompetensi.",
       "scope": "Struktur konten dan tata letak berdasarkan bahan yang diberikan pelanggan.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "career-linkedin",
@@ -158,7 +166,8 @@
       "description": "Penataan profil LinkedIn agar pengalaman dan kompetensi tersampaikan secara profesional.",
       "scope": "Review headline, ringkasan, pengalaman, dan keterampilan; pelanggan tetap mengelola akun sendiri.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "admin-invoice",
@@ -168,7 +177,8 @@
       "description": "Pembuatan dokumen invoice dan kwitansi sesuai kebutuhan administrasi.",
       "scope": "Format dokumen dan penyesuaian identitas usaha berdasarkan data pelanggan.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "admin-bookkeeping",
@@ -178,7 +188,8 @@
       "description": "Penyusunan lembar kerja pencatatan pemasukan, pengeluaran, dan rekap transaksi.",
       "scope": "Template dan rumus dasar sesuai alur pencatatan yang disepakati; bukan audit atau nasihat pajak.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "admin-inventory",
@@ -188,7 +199,8 @@
       "description": "Format pencatatan stok barang atau inventaris agar lebih mudah dipantau.",
       "scope": "Struktur data, kolom, dan rekap dasar sesuai kebutuhan pelanggan.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "admin-report",
@@ -198,7 +210,8 @@
       "description": "Penyusunan format laporan administrasi atau rekap keuangan dari data yang disediakan pelanggan.",
       "scope": "Penataan dan peringkasan data; akurasi sumber data menjadi tanggung jawab pelanggan.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "admin-sop",
@@ -208,7 +221,8 @@
       "description": "Penyusunan format proposal atau standar operasional prosedur berdasarkan proses yang dijelaskan pelanggan.",
       "scope": "Struktur dokumen, penyuntingan bahasa, dan pemformatan berdasarkan informasi yang benar.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "productivity-pdf",
@@ -218,7 +232,8 @@
       "description": "Bantuan menggabungkan, memisahkan, mengonversi, dan merapikan dokumen PDF.",
       "scope": "Pemrosesan file sesuai instruksi; dokumen sensitif ditangani dengan persetujuan dan akses terbatas.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "productivity-format",
@@ -228,7 +243,8 @@
       "description": "Perapian format dokumen digital agar konsisten dan mudah dibaca.",
       "scope": "Penyesuaian heading, margin, penomoran, daftar isi, dan tata letak.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "productivity-form",
@@ -238,7 +254,8 @@
       "description": "Pembuatan formulir digital untuk pengumpulan informasi atau pendaftaran.",
       "scope": "Struktur pertanyaan dan pengaturan dasar berdasarkan kebutuhan; akses data dibatasi sesuai kesepakatan.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "productivity-archive",
@@ -248,7 +265,8 @@
       "description": "Penataan dan pengelompokan dokumen digital agar lebih mudah dicari dan dikelola.",
       "scope": "Penamaan file, struktur folder, dan indeks sederhana berdasarkan dokumen yang diberikan.",
       "duration": "Dikonfirmasi admin",
-      "revision": "Disepakati sebelum pemesanan"
+      "revision": "Disepakati sebelum pemesanan",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "passport-assistance",
@@ -258,7 +276,8 @@
       "description": "Pendampingan administratif pendaftaran paspor melalui kanal resmi imigrasi.",
       "scope": "Konsultasi persyaratan, pemeriksaan kelengkapan dokumen, panduan penggunaan M-Paspor, dan persiapan proses. Biaya resmi imigrasi terpisah. Pelanggan wajib menggunakan data dan akun sendiri serta menjalani tahapan keimigrasian yang diwajibkan.",
       "duration": "Mengikuti ketersediaan jadwal dan proses resmi",
-      "revision": "Perubahan mengikuti ketentuan dan proses resmi imigrasi"
+      "revision": "Perubahan mengikuti ketentuan dan proses resmi imigrasi",
+      "promoLabel": "PROMO HARGA HEMAT"
     },
     {
       "id": "journal-sinta-assistance",
@@ -268,7 +287,8 @@
       "description": "Pencarian jurnal yang sesuai, pemeriksaan status SINTA, review dan revisi naskah, penyuntingan bahasa, serta penyesuaian template jurnal.",
       "scope": "Bantuan memilih jurnal dan menyiapkan naskah serta proses pengiriman. Keputusan penerimaan sepenuhnya berada pada pengelola jurnal; biaya publikasi jurnal jika ada dibayar terpisah. Tidak menjanjikan kelulusan atau penerimaan.",
       "duration": "Mengikuti kompleksitas naskah dan kebijakan jurnal",
-      "revision": "Revisi sesuai ruang lingkup yang disepakati; keputusan editorial di luar kendali HIZVENA"
+      "revision": "Revisi sesuai ruang lingkup yang disepakati; keputusan editorial di luar kendali HIZVENA",
+      "promoLabel": "PROMO HARGA HEMAT"
     }
   ]
 }
