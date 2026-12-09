@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated": "2026-11-12",
+  "updated": "2026-12-09",
   "currency": "IDR",
-  "notes": "Data katalog dapat diubah pada file JSON oleh pengelola GitHub yang berwenang. Tidak tersedia panel admin publik.",
+  "notes": "Katalog HIZVENA dengan 7 bidang layanan utama. Harga yang belum ditetapkan ditandai Harga dikonfirmasi admin. Data katalog tidak memuat data pribadi pelanggan.",
   "services": [
     {
       "id": "ut-diskusi",
@@ -82,7 +82,7 @@
     },
     {
       "id": "desain-cv",
-      "category": "desain",
+      "category": "karier",
       "name": "CV ATS",
       "price": "Rp50.000–Rp100.000",
       "description": "Penataan informasi CV dengan tampilan sederhana dan mudah dibaca.",
@@ -129,6 +129,146 @@
       "scope": "Pembuatan konsep dan hasil akhir sesuai kesepakatan.",
       "duration": "Dikonfirmasi admin",
       "revision": "Disepakati sebelum pemesanan"
+    },
+    {
+      "id": "career-cover-letter",
+      "category": "karier",
+      "name": "Surat Lamaran Kerja",
+      "price": "Harga dikonfirmasi admin",
+      "description": "Penyusunan dan penyuntingan surat lamaran kerja berdasarkan posisi dan pengalaman pemohon.",
+      "scope": "Penyesuaian isi, struktur, dan bahasa berdasarkan informasi yang benar dari pelanggan.",
+      "duration": "Dikonfirmasi admin",
+      "revision": "Disepakati sebelum pemesanan"
+    },
+    {
+      "id": "career-portfolio",
+      "category": "karier",
+      "name": "Portofolio Profesional",
+      "price": "Harga dikonfirmasi admin",
+      "description": "Penyusunan portofolio digital untuk menampilkan pengalaman, proyek, dan kompetensi.",
+      "scope": "Struktur konten dan tata letak berdasarkan bahan yang diberikan pelanggan.",
+      "duration": "Dikonfirmasi admin",
+      "revision": "Disepakati sebelum pemesanan"
+    },
+    {
+      "id": "career-linkedin",
+      "category": "karier",
+      "name": "Optimasi Profil LinkedIn",
+      "price": "Harga dikonfirmasi admin",
+      "description": "Penataan profil LinkedIn agar pengalaman dan kompetensi tersampaikan secara profesional.",
+      "scope": "Review headline, ringkasan, pengalaman, dan keterampilan; pelanggan tetap mengelola akun sendiri.",
+      "duration": "Dikonfirmasi admin",
+      "revision": "Disepakati sebelum pemesanan"
+    },
+    {
+      "id": "admin-invoice",
+      "category": "administrasi",
+      "name": "Template Invoice dan Kwitansi",
+      "price": "Harga dikonfirmasi admin",
+      "description": "Pembuatan dokumen invoice dan kwitansi sesuai kebutuhan administrasi.",
+      "scope": "Format dokumen dan penyesuaian identitas usaha berdasarkan data pelanggan.",
+      "duration": "Dikonfirmasi admin",
+      "revision": "Disepakati sebelum pemesanan"
+    },
+    {
+      "id": "admin-bookkeeping",
+      "category": "administrasi",
+      "name": "Pembukuan Excel",
+      "price": "Harga dikonfirmasi admin",
+      "description": "Penyusunan lembar kerja pencatatan pemasukan, pengeluaran, dan rekap transaksi.",
+      "scope": "Template dan rumus dasar sesuai alur pencatatan yang disepakati; bukan audit atau nasihat pajak.",
+      "duration": "Dikonfirmasi admin",
+      "revision": "Disepakati sebelum pemesanan"
+    },
+    {
+      "id": "admin-inventory",
+      "category": "administrasi",
+      "name": "Pencatatan Stok dan Inventaris",
+      "price": "Harga dikonfirmasi admin",
+      "description": "Format pencatatan stok barang atau inventaris agar lebih mudah dipantau.",
+      "scope": "Struktur data, kolom, dan rekap dasar sesuai kebutuhan pelanggan.",
+      "duration": "Dikonfirmasi admin",
+      "revision": "Disepakati sebelum pemesanan"
+    },
+    {
+      "id": "admin-report",
+      "category": "administrasi",
+      "name": "Laporan Administrasi dan Keuangan",
+      "price": "Harga dikonfirmasi admin",
+      "description": "Penyusunan format laporan administrasi atau rekap keuangan dari data yang disediakan pelanggan.",
+      "scope": "Penataan dan peringkasan data; akurasi sumber data menjadi tanggung jawab pelanggan.",
+      "duration": "Dikonfirmasi admin",
+      "revision": "Disepakati sebelum pemesanan"
+    },
+    {
+      "id": "admin-sop",
+      "category": "administrasi",
+      "name": "Proposal dan SOP",
+      "price": "Harga dikonfirmasi admin",
+      "description": "Penyusunan format proposal atau standar operasional prosedur berdasarkan proses yang dijelaskan pelanggan.",
+      "scope": "Struktur dokumen, penyuntingan bahasa, dan pemformatan berdasarkan informasi yang benar.",
+      "duration": "Dikonfirmasi admin",
+      "revision": "Disepakati sebelum pemesanan"
+    },
+    {
+      "id": "productivity-pdf",
+      "category": "produktivitas",
+      "name": "Pengolahan Dokumen PDF",
+      "price": "Harga dikonfirmasi admin",
+      "description": "Bantuan menggabungkan, memisahkan, mengonversi, dan merapikan dokumen PDF.",
+      "scope": "Pemrosesan file sesuai instruksi; dokumen sensitif ditangani dengan persetujuan dan akses terbatas.",
+      "duration": "Dikonfirmasi admin",
+      "revision": "Disepakati sebelum pemesanan"
+    },
+    {
+      "id": "productivity-format",
+      "category": "produktivitas",
+      "name": "Format dan Tata Letak Dokumen",
+      "price": "Harga dikonfirmasi admin",
+      "description": "Perapian format dokumen digital agar konsisten dan mudah dibaca.",
+      "scope": "Penyesuaian heading, margin, penomoran, daftar isi, dan tata letak.",
+      "duration": "Dikonfirmasi admin",
+      "revision": "Disepakati sebelum pemesanan"
+    },
+    {
+      "id": "productivity-form",
+      "category": "produktivitas",
+      "name": "Formulir Digital",
+      "price": "Harga dikonfirmasi admin",
+      "description": "Pembuatan formulir digital untuk pengumpulan informasi atau pendaftaran.",
+      "scope": "Struktur pertanyaan dan pengaturan dasar berdasarkan kebutuhan; akses data dibatasi sesuai kesepakatan.",
+      "duration": "Dikonfirmasi admin",
+      "revision": "Disepakati sebelum pemesanan"
+    },
+    {
+      "id": "productivity-archive",
+      "category": "produktivitas",
+      "name": "Digitalisasi Arsip",
+      "price": "Harga dikonfirmasi admin",
+      "description": "Penataan dan pengelompokan dokumen digital agar lebih mudah dicari dan dikelola.",
+      "scope": "Penamaan file, struktur folder, dan indeks sederhana berdasarkan dokumen yang diberikan.",
+      "duration": "Dikonfirmasi admin",
+      "revision": "Disepakati sebelum pemesanan"
+    },
+    {
+      "id": "passport-assistance",
+      "category": "paspor",
+      "name": "Pendampingan Pendaftaran Paspor",
+      "price": "Rp350.000",
+      "description": "Pendampingan administratif pendaftaran paspor melalui kanal resmi imigrasi.",
+      "scope": "Konsultasi persyaratan, pemeriksaan kelengkapan dokumen, panduan penggunaan M-Paspor, dan persiapan proses. Biaya resmi imigrasi terpisah. Pelanggan wajib menggunakan data dan akun sendiri serta menjalani tahapan keimigrasian yang diwajibkan.",
+      "duration": "Mengikuti ketersediaan jadwal dan proses resmi",
+      "revision": "Perubahan mengikuti ketentuan dan proses resmi imigrasi"
+    },
+    {
+      "id": "journal-sinta-assistance",
+      "category": "publikasi-ilmiah",
+      "name": "Pendampingan Publikasi Jurnal & SINTA",
+      "price": "Mulai Rp500.000 (sesuai tingkat kesulitan)",
+      "description": "Pencarian jurnal yang sesuai, pemeriksaan status SINTA, review dan revisi naskah, penyuntingan bahasa, serta penyesuaian template jurnal.",
+      "scope": "Bantuan memilih jurnal dan menyiapkan naskah serta proses pengiriman. Keputusan penerimaan sepenuhnya berada pada pengelola jurnal; biaya publikasi jurnal jika ada dibayar terpisah. Tidak menjanjikan kelulusan atau penerimaan.",
+      "duration": "Mengikuti kompleksitas naskah dan kebijakan jurnal",
+      "revision": "Revisi sesuai ruang lingkup yang disepakati; keputusan editorial di luar kendali HIZVENA"
     }
   ]
 }
