@@ -44,23 +44,23 @@ $('catalogClose').addEventListener('click',()=>dialog.close?dialog.close():dialo
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close?dialog.close():dialog.removeAttribute('open')});
 search.addEventListener('input',render);type?.addEventListener('change',render);sort?.addEventListener('change',render);category.addEventListener('change',()=>{activeGroup='semua';render()});
 document.querySelectorAll('[data-catalog-filter]').forEach(el=>el.addEventListener('click',()=>{const target=el.dataset.catalogFilter;activeGroup=target;category.value='semua';if(type)type.value='semua';search.value='';render()}));
-const dForm=$('designConsultForm'),dType=$('designType'),dPreview=$('designPreview');
-function submitDesign(event){
- event.preventDefault();if(!dForm.reportValidity())return;
- const data=new FormData(dForm),name=String(data.get('customerName')||'').trim(),phone=String(data.get('customerWhatsApp')||'').replace(/[\s()-]/g,''),type=String(data.get('designType')||''),details=String(data.get('designDetails')||'').trim();
- const phoneInput=dForm.elements.customerWhatsApp;phoneInput.setCustomValidity('');
+const generalForm=$('nonAcademicConsultForm'),generalType=$('nonAcademicService');
+function submitGeneral(event){
+ event.preventDefault();if(!generalForm.reportValidity())return;
+ const data=new FormData(generalForm),name=String(data.get('customerName')||'').trim(),phone=String(data.get('customerWhatsApp')||'').replace(/[\s()-]/g,''),serviceId=String(data.get('nonAcademicService')||''),details=String(data.get('generalDetails')||'').trim();
+ const phoneInput=generalForm.elements.customerWhatsApp;phoneInput.setCustomValidity('');
  if(!/^(?:\+?62|0)[0-9]{8,13}$/.test(phone)){phoneInput.setCustomValidity('Masukkan nomor WhatsApp Indonesia yang valid.');phoneInput.reportValidity();return}
- if(name.length<2||!details||!type)return;
- const selected=services.find(x=>x.category==='desain'&&x.name===type);
+ if(name.length<2||!details||!serviceId)return;
+ const selected=services.find(x=>x.id===serviceId);
  window.HizvenaJourney.review({
-  form:'design',category:'Desain Grafis',name,phone,
-  serviceId:selected?.id||'',serviceName:type,price:selected?.price||'Harga dikonfirmasi admin',
-  platform:String(data.get('designPlatform')||'').trim(),
-  deadline:String(data.get('designDeadline')||'').trim(),details
+  form:'general',category:selected?categories[selected.category]:'Layanan Non-Akademik',name,phone,
+  serviceId:selected?.id||'',serviceName:selected?.name||serviceId,price:selected?.price||'Harga dikonfirmasi admin',
+  organization:String(data.get('organization')||'').trim(),purpose:String(data.get('purpose')||'').trim(),
+  output:String(data.get('output')||'').trim(),details
  });
 }
-dForm.addEventListener('submit',submitDesign);
-dForm.elements.customerWhatsApp.addEventListener('input',()=>dForm.elements.customerWhatsApp.setCustomValidity(''));
+generalForm.addEventListener('submit',submitGeneral);
+generalForm.elements.customerWhatsApp.addEventListener('input',()=>generalForm.elements.customerWhatsApp.setCustomValidity(''));
 fetch('./data/catalog-v11.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{
  if(!Array.isArray(data.services))throw Error('Invalid catalog format');
  services=data.services.filter(x=>x&&x.id&&x.name&&categories[x.category]&&x.price&&x.description&&x.scope&&x.duration&&x.revision);
@@ -69,7 +69,7 @@ fetch('./data/catalog-v11.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status)
  if(category){const seen=new Set();for(const svc of services){const group=groups[svc.category];if(!seen.has(group)){seen.add(group);const option=document.createElement('option');option.value=group;option.textContent=groupLabels[group]||group;category.appendChild(option)}}}
  if(type){for(const svc of services){const option=document.createElement('option');option.value=svc.id;option.textContent=svc.name;type.appendChild(option)}}
  if(loadError)loadError.hidden=true;
- for(const svc of services.filter(x=>x.category==='desain')){const o=document.createElement('option');o.value=svc.name;o.textContent=svc.name;dType.appendChild(o)}
+ for(const svc of services.filter(x=>!['akademik-ut','akademik-umum'].includes(x.category))){const o=document.createElement('option');o.value=svc.id;o.textContent=svc.name+' — '+svc.price;generalType.appendChild(o)}
  render()
 }).catch(()=>{if(loadError)loadError.hidden=false;count.textContent='Katalog belum dapat dimuat.';list.replaceChildren(element('p','catalog-empty','Silakan hubungi admin untuk informasi layanan dan harga.'));const link=element('a','btn','Hubungi WhatsApp');link.href=wa('Informasi katalog');list.appendChild(link)});
 })();
